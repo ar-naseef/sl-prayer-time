@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Copy } from "lucide-react";
+import { addDays, format, parseISO } from "date-fns";
+import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -45,9 +47,12 @@ interface CopyPrayerTimesModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   districts: { value: string; label: string }[];
-  getCopyTextForRegions: (selectedSlugs: string[]) => string;
+  getCopyTextForRegions: (selectedSlugs: string[], date: Date) => string;
   defaultSelectedSlugs?: string[];
 }
+
+/** Tomorrow in the visitor's own time zone, as "2026-12-13" (the format a date input uses). */
+const tomorrowValue = () => format(addDays(new Date(), 1), "yyyy-MM-dd");
 
 export default function CopyPrayerTimesModal({
   open,
@@ -59,6 +64,7 @@ export default function CopyPrayerTimesModal({
   const [selectedSlugs, setSelectedSlugs] = useState<Set<string>>(
     () => new Set(defaultSelectedSlugs),
   );
+  const [dateValue, setDateValue] = useState(tomorrowValue);
   const regionOrder = useMemo(
     () =>
       new Map(
@@ -92,6 +98,7 @@ export default function CopyPrayerTimesModal({
   useEffect(() => {
     if (open) {
       setSelectedSlugs(new Set(defaultSelectedSlugs));
+      setDateValue(tomorrowValue());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only reset when modal opens
   }, [open]);
@@ -106,8 +113,8 @@ export default function CopyPrayerTimesModal({
   };
 
   const previewText = useMemo(
-    () => getCopyTextForRegions(orderedSelectedSlugs),
-    [getCopyTextForRegions, orderedSelectedSlugs],
+    () => getCopyTextForRegions(orderedSelectedSlugs, parseISO(dateValue)),
+    [getCopyTextForRegions, orderedSelectedSlugs, dateValue],
   );
 
   const handleCopy = async () => {
@@ -116,7 +123,7 @@ export default function CopyPrayerTimesModal({
       toast.error("Select at least one region");
       return;
     }
-    const text = getCopyTextForRegions(slugs);
+    const text = previewText;
     if (!text) {
       toast.error("Nothing to copy");
       return;
@@ -137,12 +144,26 @@ export default function CopyPrayerTimesModal({
           <DialogHeader className="shrink-0">
             <DialogTitle>Copy prayer times for WhatsApp</DialogTitle>
             <DialogDescription>
-              Choose which regions to include. Preview updates as you select.
+              Choose the date and the regions to include. Preview updates as
+              you select.
             </DialogDescription>
           </DialogHeader>
           <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
             <div className="grid grid-cols-1 gap-4 py-2 md:grid-cols-2">
               <div className="flex flex-col gap-1 min-h-0">
+                <label className="mb-2 flex flex-col gap-1">
+                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+                    Date
+                  </span>
+                  <Input
+                    type="date"
+                    value={dateValue}
+                    // Ignore an emptied field so there is always a valid date.
+                    onChange={(e) =>
+                      e.target.value && setDateValue(e.target.value)
+                    }
+                  />
+                </label>
                 <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
                   Regions
                 </span>

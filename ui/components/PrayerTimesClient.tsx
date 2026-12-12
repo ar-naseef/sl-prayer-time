@@ -207,14 +207,12 @@ export default function PrayerTimesClient({
   };
 
   const buildPrayerTimesCopyTextForRegions = useCallback(
-    (selectedSlugs: string[]) => {
+    (selectedSlugs: string[], date: Date) => {
       if (!prayerTimesData || !districts.length) return "";
       const slugSet = new Set(selectedSlugs);
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      const monthIdx = tomorrow.getMonth();
-      const day = tomorrow.getDate();
-      const year = tomorrow.getFullYear();
+      const monthIdx = date.getMonth();
+      const day = date.getDate();
+      const year = date.getFullYear();
       const monthName = monthNames[monthIdx];
       const monthKey = months[monthIdx] as keyof DistrictPrayerTimes;
       const lines: string[] = [

@@ -23,12 +23,11 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Copy prayer times
 
-A **copy** button in the header copies today’s prayer times for all regions in a format ready to paste into WhatsApp. The button is hidden by default. To show it, use:
+A small **copy** icon in the footer, next to the copyright line, opens a window that builds a message ready to paste into WhatsApp.
 
-- **Windows/Linux:** `Ctrl` + `Shift` + `C`
-- **macOS:** `Cmd` + `Shift` + `C`
-
-The button appears for 5 seconds after the shortcut, then hides again.
+- Choose the date. It starts on tomorrow.
+- Choose the regions to include.
+- Check the preview, then press **Copy to clipboard**.
 
 ## Scripts
 
