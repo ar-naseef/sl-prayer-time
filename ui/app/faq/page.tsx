@@ -30,7 +30,7 @@ const faqs = [
   {
     question: "Can I copy prayer times to share on WhatsApp?",
     answer:
-      "Yes. Use the copy button at the bottom of the page to open the copy dialog, choose the regions you need, and copy a WhatsApp‑ready message for tomorrow’s prayer times.",
+      "Yes. Use the copy button at the bottom of the page to open the copy dialog, choose the date and the regions you need, and copy a WhatsApp‑ready message. The date starts on tomorrow.",
   },
   {
     question: "Does this site support mobile devices?",
